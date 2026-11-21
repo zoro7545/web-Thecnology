@@ -1,0 +1,41 @@
+<html>
+    <head>
+        <style>
+            p{
+                position:absolute;
+                top:50%;
+                left:50%;
+                transform:translate(-50%,-50%);
+            }
+        </style>
+    </head>
+    <body>
+        <p id="demo"></p>
+        <script>
+            var a=setInterval(intimer,1000);
+            var fs=5;
+            var ids=document.getElementById("demo");
+            function intimer()
+            {
+                ids.innerHTML='TEXT GROWING';
+                ids.setAttribute('style',"font-size:"+fs+"px;color:red");
+                fs+=5;
+                if(fs>=50)
+            {
+                clearInterval(a);
+                b=setInterval(detimer,1000);
+            }
+            }
+            function detimer()
+            {
+                fs-=5;
+                ids.innerHTML='TEXT SHRINKING';
+                ids.setAttribute('style',"font-size:"+fs+"px;color:blue");
+                if(fs==10)
+            {
+                clearInterval(b);
+            }
+            }
+        </script>
+    </body>
+</html>
